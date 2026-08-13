@@ -11,16 +11,25 @@ const normalizeWorkflowState = (source) => {
   const safeNodes = Array.isArray(safeSource.nodes)
     ? safeSource.nodes.map((node) => ({
         ...node,
+        kind: node.kind || 'node',
+        accentColor: node.accentColor || node.color || '#00e5ff',
+        textColor: node.textColor || '#e2e8f0',
+        color: node.accentColor || node.color || '#00e5ff',
+        imageData: node.imageData || '',
+        imageAlt: node.imageAlt || node.title || '',
         x: Number(node.x) || 0,
         y: Number(node.y) || 0,
-        w: Number(node.w) || 240,
-        h: Number(node.h) || 180,
+        w: Number(node.w) || (node.kind === 'image' ? 260 : 240),
+        h: Number(node.h) || (node.kind === 'image' ? 220 : 180),
       }))
     : initialWorkflowState.nodes;
 
   const safeGroups = Array.isArray(safeSource.groups)
     ? safeSource.groups.map((group) => ({
         ...group,
+        accentColor: group.accentColor || group.color || '#00e5ff',
+        textColor: group.textColor || '#ffffff',
+        color: group.accentColor || group.color || '#00e5ff',
         x: Number(group.x) || 0,
         y: Number(group.y) || 0,
         w: Number(group.w) || 320,
@@ -31,6 +40,9 @@ const normalizeWorkflowState = (source) => {
   const safeNotes = Array.isArray(safeSource.notes)
     ? safeSource.notes.map((note) => ({
         ...note,
+        accentColor: note.accentColor || note.color || '#ef4444',
+        textColor: note.textColor || '#fecdd3',
+        color: note.accentColor || note.color || '#ef4444',
         x: Number(note.x) || 0,
         y: Number(note.y) || 0,
         w: Number(note.w) || 420,
@@ -62,10 +74,39 @@ const isNodeInsideGroup = (node, group) => {
   return node.x >= group.x && nodeRight <= group.x + group.w && node.y >= group.y && nodeBottom <= group.y + group.h;
 };
 
+const getFallbackState = () => normalizeWorkflowState(initialWorkflowState);
+
 export function useWorkflowCanvas() {
-  const [state, setState] = useState(() => normalizeWorkflowState(initialWorkflowState));
+  const [state, setState] = useState(getFallbackState);
   const [selectedConnectionId, setSelectedConnectionId] = useState(null);
   const [activeConnection, setActiveConnection] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+
+    const loadPublicLayout = async () => {
+      try {
+        const response = await fetch('/workflow-layout.json', { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error(`Public layout request failed with status ${response.status}`);
+        }
+
+        const parsed = await response.json();
+        if (active) {
+          setState(normalizeWorkflowState(parsed));
+        }
+      } catch (error) {
+        if (active) {
+          setState(getFallbackState());
+        }
+      }
+    };
+
+    loadPublicLayout();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const viewportRef = useRef(null);
   const canvasRef = useRef(null);
@@ -102,20 +143,28 @@ export function useWorkflowCanvas() {
   const addNode = useCallback(
     (values = {}) => {
       const center = createCenterPosition();
+      const isImageNode = values.kind === 'image';
       setState((prev) => ({
         ...prev,
         nodes: [
           ...prev.nodes,
           {
             id: `node_${Date.now()}_${Math.random().toString(16).slice(2, 8)}`,
-            title: values.title || 'New Node',
-            sub: values.sub || 'Custom Process',
-            icon: values.icon || '📦',
+            kind: isImageNode ? 'image' : 'node',
+            title: values.title || (isImageNode ? 'Reference Image' : 'New Node'),
+            sub: values.sub || (isImageNode ? 'Reference Image' : 'Custom Process'),
+            icon: values.icon || (isImageNode ? 'image' : 'box'),
             details: values.details || '',
+            accentColor: values.accentColor || values.color || '#00e5ff',
+            textColor: values.textColor || '#e2e8f0',
+            color: values.accentColor || values.color || '#00e5ff',
+            imageData: values.imageData || '',
+            imageName: values.imageName || '',
+            imageAlt: values.imageAlt || values.title || (isImageNode ? 'Reference image' : ''),
             x: values.x ?? center.x - 120,
             y: values.y ?? center.y - 40,
-            w: values.w ?? NODE_WIDTH,
-            h: values.h ?? 180,
+            w: values.w ?? (isImageNode ? 260 : NODE_WIDTH),
+            h: values.h ?? (isImageNode ? 220 : 180),
           },
         ],
       }));
@@ -137,7 +186,9 @@ export function useWorkflowCanvas() {
             y: values.y ?? center.y - 100,
             w: values.w ?? 320,
             h: values.h ?? 220,
-            color: values.color || '#00e5ff',
+            accentColor: values.accentColor || values.color || '#00e5ff',
+            textColor: values.textColor || '#ffffff',
+            color: values.accentColor || values.color || '#00e5ff',
           },
         ],
       }));
@@ -156,6 +207,9 @@ export function useWorkflowCanvas() {
             id: `n_${Date.now()}_${Math.random().toString(16).slice(2, 8)}`,
             title: values.title || 'Pipeline Rule',
             text: values.text || '',
+            accentColor: values.accentColor || values.color || '#ef4444',
+            textColor: values.textColor || '#fecdd3',
+            color: values.accentColor || values.color || '#ef4444',
             x: values.x ?? center.x - 150,
             y: values.y ?? center.y - 60,
             w: values.w ?? 420,
@@ -170,21 +224,64 @@ export function useWorkflowCanvas() {
   const updateNode = useCallback((id, values) => {
     setState((prev) => ({
       ...prev,
-      nodes: prev.nodes.map((node) => (node.id === id ? { ...node, ...values } : node)),
+      nodes: prev.nodes.map((node) => {
+        if (node.id !== id) return node;
+
+        const accentColor = values.accentColor || values.color || node.accentColor || node.color || '#00e5ff';
+        const textColor = values.textColor || node.textColor || '#e2e8f0';
+        const kind = values.kind || node.kind || 'node';
+
+        return {
+          ...node,
+          ...values,
+          kind,
+          accentColor,
+          textColor,
+          color: accentColor,
+          imageData: values.imageData ?? node.imageData ?? '',
+          imageAlt: values.imageAlt ?? node.imageAlt ?? values.title ?? node.title ?? '',
+        };
+      }),
     }));
   }, []);
 
   const updateGroup = useCallback((id, values) => {
     setState((prev) => ({
       ...prev,
-      groups: prev.groups.map((group) => (group.id === id ? { ...group, ...values } : group)),
+      groups: prev.groups.map((group) => {
+        if (group.id !== id) return group;
+
+        const accentColor = values.accentColor || values.color || group.accentColor || group.color || '#00e5ff';
+        const textColor = values.textColor || group.textColor || '#ffffff';
+
+        return {
+          ...group,
+          ...values,
+          accentColor,
+          textColor,
+          color: accentColor,
+        };
+      }),
     }));
   }, []);
 
   const updateNote = useCallback((id, values) => {
     setState((prev) => ({
       ...prev,
-      notes: prev.notes.map((note) => (note.id === id ? { ...note, ...values } : note)),
+      notes: prev.notes.map((note) => {
+        if (note.id !== id) return note;
+
+        const accentColor = values.accentColor || values.color || note.accentColor || note.color || '#ef4444';
+        const textColor = values.textColor || note.textColor || '#fecdd3';
+
+        return {
+          ...note,
+          ...values,
+          accentColor,
+          textColor,
+          color: accentColor,
+        };
+      }),
     }));
   }, []);
 

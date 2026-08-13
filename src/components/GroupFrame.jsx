@@ -1,4 +1,9 @@
+import { FlatIcon } from '../icons';
+
 export default function GroupFrame({ group, onMouseDown, onDoubleClick, onDelete, onResizeMouseDown }) {
+  const accentColor = group.accentColor || group.color || '#00e5ff';
+  const textColor = group.textColor || '#ffffff';
+
   return (
     <div
       className="group-frame"
@@ -6,15 +11,16 @@ export default function GroupFrame({ group, onMouseDown, onDoubleClick, onDelete
         left: `${group.x}px`,
         top: `${group.y}px`,
         width: `${group.w}px`,
-        height: `${group.h}px`,
-        borderColor: group.color,
-        backgroundColor: `${group.color}0d`,
+        minHeight: `${group.h}px`,
+        height: 'auto',
+        borderColor: accentColor,
+        backgroundColor: `${accentColor}0d`,
       }}
       onMouseDown={onMouseDown}
       onDoubleClick={onDoubleClick}
     >
-      <div className="group-header" style={{ color: group.color }}>
-        <span>📁</span> {group.title}
+      <div className="group-header" style={{ color: textColor }}>
+        <FlatIcon name="folder" size={16} /> {group.title}
         {onDelete && (
           <button
             type="button"
@@ -24,7 +30,7 @@ export default function GroupFrame({ group, onMouseDown, onDoubleClick, onDelete
               onDelete();
             }}
           >
-            ✕
+            <FlatIcon name="close" size={12} />
           </button>
         )}
       </div>

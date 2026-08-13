@@ -1,20 +1,51 @@
-export default function Navbar({ onAddNode, onAddGroup, onAddNote, onLoadLayout, onZoomIn, onZoomOut, onResetView, onExport }) {
+import { useState } from 'react';
+import { FlatIcon } from '../icons';
+
+export default function Navbar({ onAddNode, onAddImage, onAddGroup, onAddNote, onLoadLayout, onZoomIn, onZoomOut, onResetView, onExport }) {
+  const [isOpen, setIsOpen] = useState(true);
+
+  const controls = [
+    { label: 'Add Node', icon: 'plus', action: onAddNode },
+    { label: 'Add Image', icon: 'image', action: onAddImage },
+    { label: 'Add Group', icon: 'folder', action: onAddGroup },
+    { label: 'Add Note', icon: 'file-text', action: onAddNote },
+    { label: 'Load Layout', icon: 'upload', action: onLoadLayout },
+    { label: '+', icon: 'search', action: onZoomIn },
+    { label: '-', icon: 'search', action: onZoomOut },
+    { label: 'Reset View', icon: 'target', action: onResetView },
+    { label: 'Save Layout', icon: 'save', action: onExport, primary: true },
+  ];
+
   return (
-    <header className="navbar">
-      <div className="brand">
-        🎮 ARTIFEX Workflow Map <span>Node Editor</span>
-      </div>
+    <header className={`navbar ${isOpen ? 'navbar-open' : 'navbar-collapsed'}`}>
+      <div className="brand" aria-label="Workflow editor" />
+
+      <button
+        type="button"
+        className="nav-toggle"
+        aria-label="Toggle navigation"
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen((prev) => !prev)}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
 
       <div className="controls-group">
-        <button className="btn" onClick={onAddNode}>➕ Add Node</button>
-        <button className="btn" onClick={onAddGroup}>🖼️ Add Group</button>
-        <button className="btn" onClick={onAddNote}>📝 Add Note</button>
-        <button className="btn" onClick={onLoadLayout}>📂 Load Layout</button>
-        <div style={{ width: '1px', height: '24px', background: 'var(--card-border)', margin: '0 4px' }} />
-        <button className="btn" onClick={onZoomIn}>🔍 +</button>
-        <button className="btn" onClick={onZoomOut}>🔍 -</button>
-        <button className="btn" onClick={onResetView}>🎯 Reset View</button>
-        <button className="btn btn-primary" onClick={onExport}>💾 Save Layout</button>
+        {controls.map(({ label, icon, action, primary }) => (
+          <button
+            key={label}
+            type="button"
+            className={`btn ${primary ? 'btn-primary' : ''}`}
+            onClick={() => {
+              action();
+              setIsOpen(false);
+            }}
+          >
+            <FlatIcon name={icon} size={14} /> {label}
+          </button>
+        ))}
       </div>
     </header>
   );

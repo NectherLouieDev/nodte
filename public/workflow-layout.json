@@ -1,0 +1,339 @@
+﻿{
+  "panX": -1195.801530615787,
+  "panY": 41.41306476884944,
+  "scale": 0.6392830555299243,
+  "nodes": [
+    {
+      "id": "node-1",
+      "title": "Raw GDD Notes",
+      "sub": "Unstructured Ideas",
+      "icon": "file-text",
+      "details": "- game about philippine mythology\n- region 12 setting\n- third person exploration\n- collect cultural items\n- kubo houses, torogan, lanterns\n- tboli weaving patterns\n- baybayin script puzzles\n- atmospheric mood\n- low poly style maybe?\n- need combat? no combat focus\n- story about echoes/memories",
+      "accentColor": "#00e5ff",
+      "textColor": "#e2e8f0",
+      "x": -61.16537358385942,
+      "y": 277.1725373055463,
+      "w": 298.9552459716797,
+      "h": 322.9116516113281,
+      "color": "#00e5ff",
+      "kind": "node",
+      "imageData": "",
+      "imageAlt": "Raw GDD Notes"
+    },
+    {
+      "id": "node-2",
+      "title": "Meta-Refinement",
+      "sub": "DeepSeek AI",
+      "icon": "cpu",
+      "details": "Transform rough notes into structured GDD specs with authentic Region 12 culture.",
+      "accentColor": "#00e5ff",
+      "textColor": "#e2e8f0",
+      "x": 473.979766359545,
+      "y": 270.1573256092679,
+      "w": 284.9148864746094,
+      "h": 143.9361572265625,
+      "color": "#00e5ff",
+      "kind": "node",
+      "imageData": "",
+      "imageAlt": "Meta-Refinement"
+    },
+    {
+      "id": "node-3",
+      "title": "Structured GDD",
+      "sub": "Single Source of Truth",
+      "icon": "book-open",
+      "details": "Guarantees consistency across Art, Code, UI, and 3D Assets.",
+      "accentColor": "#00e5ff",
+      "textColor": "#e2e8f0",
+      "x": 952.0810833968305,
+      "y": 268.95902302134857,
+      "w": 217.4110565185547,
+      "h": 140,
+      "color": "#00e5ff",
+      "kind": "node",
+      "imageData": "",
+      "imageAlt": "Structured GDD"
+    },
+    {
+      "id": "node-4",
+      "title": "Prompt Engine",
+      "sub": "DeepSeek Reasoning",
+      "icon": "pen-tool",
+      "details": "Generates 3D-ready orthographic prompts with precise GDD constraints.",
+      "accentColor": "#00e5ff",
+      "textColor": "#e2e8f0",
+      "x": 1662.3256015355012,
+      "y": 263.9429995535674,
+      "w": 240,
+      "h": 180,
+      "color": "#00e5ff",
+      "kind": "node",
+      "imageData": "",
+      "imageAlt": "Prompt Engine"
+    },
+    {
+      "id": "node-5",
+      "title": "2D Concept Generator",
+      "sub": "ChatGPT / Gemini",
+      "icon": "image",
+      "details": "• Kubo House\n• Torogan Palace\n• Salakot Hat\n• Bamboo Torch",
+      "accentColor": "#00e5ff",
+      "textColor": "#e2e8f0",
+      "x": 2404.564735753218,
+      "y": 229.40411419732516,
+      "w": 240,
+      "h": 180,
+      "color": "#00e5ff",
+      "kind": "node",
+      "imageData": "",
+      "imageAlt": "2D Concept Generator"
+    },
+    {
+      "id": "node-6",
+      "title": "UI & Item Icons",
+      "sub": "ChatGPT / Gemini",
+      "icon": "box",
+      "details": "• T'nalak Cloth\n• Baybayin Stones\n• Kulintang Gongs",
+      "accentColor": "#00e5ff",
+      "textColor": "#e2e8f0",
+      "x": 2415.014736943984,
+      "y": 464.47004485944285,
+      "w": 240,
+      "h": 180,
+      "color": "#00e5ff",
+      "kind": "node",
+      "imageData": "",
+      "imageAlt": "UI & Item Icons"
+    },
+    {
+      "id": "node-7",
+      "title": "3D Generator",
+      "sub": "Meshy / Trellis",
+      "icon": "image",
+      "details": "Image-to-3D generation exporting FBX/GLB meshes (<5000 tris).",
+      "accentColor": "#00e5ff",
+      "textColor": "#e2e8f0",
+      "x": 2768.7353629924505,
+      "y": 232.6069722747232,
+      "w": 240,
+      "h": 180,
+      "color": "#00e5ff",
+      "kind": "node",
+      "imageData": "",
+      "imageAlt": "3D Generator"
+    },
+    {
+      "id": "node-8",
+      "title": "Blender QC",
+      "sub": "Cleanup & Retopo",
+      "icon": "settings",
+      "details": "Manual QC for UV unwrapping, triangle count optimization & PBR materials.",
+      "accentColor": "#00e5ff",
+      "textColor": "#e2e8f0",
+      "x": 2774.1433253170253,
+      "y": 476.2902216565929,
+      "w": 240,
+      "h": 180,
+      "color": "#00e5ff",
+      "kind": "node",
+      "imageData": "",
+      "imageAlt": "Blender QC"
+    },
+    {
+      "id": "node-9",
+      "title": "Unity Engine URP",
+      "sub": "Game Integration",
+      "icon": "gamepad",
+      "details": "Game-ready prefabs, materials & interactive props placed in scene.",
+      "accentColor": "#00e5ff",
+      "textColor": "#e2e8f0",
+      "x": 3353.035346083563,
+      "y": 230.29528731443438,
+      "w": 240,
+      "h": 180,
+      "color": "#00e5ff",
+      "kind": "node",
+      "imageData": "",
+      "imageAlt": "Unity Engine URP"
+    }
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "title": "Phase 1: GDD Meta-Refinement",
+      "x": 443.979766359545,
+      "y": 190.1573256092679,
+      "w": 845,
+      "h": 553,
+      "accentColor": "#3b82f6",
+      "textColor": "#ffffff",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "g2",
+      "title": "Phase 2: Contextual Prompting",
+      "x": 1525.2552216231386,
+      "y": 187.59312614148888,
+      "w": 554,
+      "h": 535,
+      "accentColor": "#a855f7",
+      "textColor": "#ffffff",
+      "color": "#a855f7"
+    },
+    {
+      "id": "g3",
+      "title": "Phase 3: Asset Generation & Execution",
+      "x": 2348.6903552299545,
+      "y": 154.3107255587546,
+      "w": 729,
+      "h": 563,
+      "accentColor": "#10b981",
+      "textColor": "#ffffff",
+      "color": "#10b981"
+    },
+    {
+      "id": "g4",
+      "title": "Phase 4: Game Integration",
+      "x": 3323.035346083563,
+      "y": 150.2952873144344,
+      "w": 290,
+      "h": 270,
+      "accentColor": "#f59e0b",
+      "textColor": "#ffffff",
+      "color": "#f59e0b"
+    }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "title": "Project Overview",
+      "text": "ARTIFEX: The Echo of Baybayin\n\nThis pipeline allows a solo developer to produce game assets. The Game Design Document (GDD) serves as the Single Source of Truth to prevent asset prompt drift across AI models.",
+      "accentColor": "#42f065",
+      "textColor": "#272020",
+      "x": 360.1501024756892,
+      "y": -103.33453434908901,
+      "w": 511,
+      "h": 217,
+      "color": "#42f065"
+    },
+    {
+      "id": "n_1786635829006_e5e6bf",
+      "title": "From Raw Data",
+      "text": "Using raw GDD notes or unstructured Ideas or structured exisiting GDD to structure it as a single source",
+      "accentColor": "#42b6f0",
+      "textColor": "#fecdd3",
+      "color": "#42b6f0",
+      "x": -176.86121258786474,
+      "y": 94.97853906051772,
+      "w": 420,
+      "h": 160
+    },
+    {
+      "id": "n_1786636030566_000761",
+      "title": "Models Used",
+      "text": "These are the models I used.\n\nhttps://chat.deepseek.com - Free\nhttps://gemini.google.com/app - /create_image action\nhttps://chatgpt.com - /create_image action\nhttps://www.meshy.ai/workspace",
+      "accentColor": "#ef4444",
+      "textColor": "#fecdd3",
+      "color": "#ef4444",
+      "x": 924.018844968339,
+      "y": -101.81439944458909,
+      "w": 420,
+      "h": 160
+    },
+    {
+      "id": "n_1786636111256_5e5da1",
+      "title": "Meta Prompting",
+      "text": "Sample Prompt to refine the unstructured GDD\n\n\"Transform these rough game notes into a professional Game Design Document. Structure it into sections: Overview, Core Loop, World Setting, Art Direction, Technical Specs, Item Catalog. Expand on cultural context from Region 12. Maintain Filipino cultural authenticity.\"",
+      "accentColor": "#4ef042",
+      "textColor": "#342829",
+      "color": "#4ef042",
+      "x": 480.56140487768414,
+      "y": 479.9604228446068,
+      "w": 346,
+      "h": 151
+    },
+    {
+      "id": "n_1786636211099_643f5b",
+      "title": "Refined GDD",
+      "text": "STRUCTURED GDD - ARTIFEX\n=================================\nSection 1: Executive Summary\nSection 2: Core Game Loop\nSection 3: World & Setting (Region 12)\nSection 4: Item Catalog (T'nalak, Torch, etc.)\nSection 5: Visual Style Guide (Low-Poly)\nSection 6: Technical Requirements (Unity URP)",
+      "accentColor": "#57f042",
+      "textColor": "#3b3031",
+      "color": "#57f042",
+      "x": 868.3285389948437,
+      "y": 488.2647947698454,
+      "w": 360,
+      "h": 160
+    },
+    {
+      "id": "n_1786636386514_0c089f",
+      "title": "Meta Prompt in DeepSeek",
+      "text": "\"Act as a Prompt Engineer and generate a 3D-ready concept prompt for a T'nalak Cloth using GDD Section 4.1. Include:\n - Low-poly stylized aesthetic & T'boli geometric patterns\n - White background, flat lighting, front orthographic view\n - Technical constraints: <2000 tris, PBR ready\"",
+      "accentColor": "#ef4444",
+      "textColor": "#fecdd3",
+      "color": "#ef4444",
+      "x": 1598.0428574640455,
+      "y": 501.0548860665736,
+      "w": 420,
+      "h": 160
+    },
+    {
+      "id": "n_1786636475148_321b1d",
+      "title": "Contextual Prompting Format",
+      "text": "- Feed the GDD to DeepSeek\n- Role: Prompt Engineer\n- Instruction: Generate a prompt about ...\n- Context: Read GDD Section related to this prompt or art\n- Constraints: if any",
+      "accentColor": "#42adf0",
+      "textColor": "#fecdd3",
+      "color": "#42adf0",
+      "x": 1548.3625494154933,
+      "y": -67.20505286839847,
+      "w": 445,
+      "h": 162
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": "node-1",
+      "to": "node-2"
+    },
+    {
+      "id": "c2",
+      "from": "node-2",
+      "to": "node-3"
+    },
+    {
+      "id": "c3",
+      "from": "node-3",
+      "to": "node-4"
+    },
+    {
+      "id": "c4",
+      "from": "node-4",
+      "to": "node-5"
+    },
+    {
+      "id": "c5",
+      "from": "node-4",
+      "to": "node-6"
+    },
+    {
+      "id": "c6",
+      "from": "node-5",
+      "to": "node-7"
+    },
+    {
+      "id": "c7",
+      "from": "node-6",
+      "to": "node-8"
+    },
+    {
+      "id": "c8",
+      "from": "node-7",
+      "to": "node-9"
+    },
+    {
+      "id": "c9",
+      "from": "node-8",
+      "to": "node-9"
+    }
+  ]
+}

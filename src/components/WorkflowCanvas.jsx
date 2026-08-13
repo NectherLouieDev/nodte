@@ -1,6 +1,7 @@
 import GroupFrame from './GroupFrame';
 import NoteCard from './NoteCard';
 import { NODE_WIDTH } from '../hooks/useWorkflowCanvas';
+import { FlatIcon } from '../icons';
 
 export default function WorkflowCanvas({
   state,
@@ -88,43 +89,75 @@ export default function WorkflowCanvas({
         </div>
 
         <div id="nodes-container">
-          {state.nodes.map((node) => (
-            <div
-              key={node.id}
-              id={node.id}
-              className="node"
-              style={{
-                left: `${node.x}px`,
-                top: `${node.y}px`,
-                width: `${node.w ?? 240}px`,
-                height: `${node.h ?? 180}px`,
-              }}
-              onDoubleClick={() => onNodeDoubleClick(node)}
-            >
-              <div className="port port-input" data-node-id={node.id} />
-              <div className="node-header" onMouseDown={(event) => handleNodeDragStart(event, node.id)}>
-                <div className="node-title-group">
-                  <span className="node-icon">{node.icon}</span>
-                  <span className="node-title">{node.title}</span>
-                </div>
-                <span className="node-delete" onClick={() => onDeleteNode(node.id)}>✕</span>
-              </div>
-              <div className="node-body">
-                <div className="node-sub">{node.sub}</div>
-                <div className="node-details">{node.details}</div>
-              </div>
+          {state.nodes.map((node) => {
+            const accentColor = node.accentColor || node.color || '#00e5ff';
+            const textColor = node.textColor || '#e2e8f0';
+            const isImageNode = node.kind === 'image';
+
+            return (
               <div
-                className="port port-output"
-                data-node-id={node.id}
-                onMouseDown={(event) => handlePortMouseDown(event, node.id)}
-              />
-              <span
-                className="resize-handle"
-                title="Resize node"
-                onMouseDown={(event) => handleNodeResizeStart(event, node.id)}
-              />
-            </div>
-          ))}
+                key={node.id}
+                id={node.id}
+                className={`node ${isImageNode ? 'image-node' : ''}`}
+                style={{
+                  left: `${node.x}px`,
+                  top: `${node.y}px`,
+                  width: `${node.w ?? 240}px`,
+                  minHeight: `${node.h ?? 180}px`,
+                  height: 'auto',
+                  borderColor: isImageNode ? 'rgba(148, 163, 184, 0.45)' : accentColor,
+                }}
+                onDoubleClick={() => onNodeDoubleClick(node)}
+                onMouseDown={(event) => {
+                  if (event.target.closest('.node-delete')) return;
+                  handleNodeDragStart(event, node.id);
+                }}
+              >
+                <div className="port port-input" data-node-id={node.id} />
+                {!isImageNode && (
+                  <div className="node-header" onMouseDown={(event) => handleNodeDragStart(event, node.id)} style={{ borderBottomColor: accentColor }}>
+                    <div className="node-title-group">
+                      <span className="node-icon" style={{ color: accentColor }}><FlatIcon name={node.icon || 'box'} size={16} /></span>
+                      <span className="node-title" style={{ color: textColor }}>{node.title}</span>
+                    </div>
+                    <span className="node-delete" onClick={() => onDeleteNode(node.id)}><FlatIcon name="close" size={12} /></span>
+                  </div>
+                )}
+                {isImageNode ? (
+                  <div className="node-body image-node-body">
+                    <span className="node-delete image-delete" onClick={() => onDeleteNode(node.id)}><FlatIcon name="close" size={12} /></span>
+                    {node.imageData ? (
+                      <img
+                        className="image-node-preview"
+                        src={node.imageData}
+                        alt="Workflow image reference"
+                      />
+                    ) : (
+                      <div className="image-node-placeholder">
+                        <FlatIcon name="image" size={26} />
+                        <span>No image selected</span>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="node-body">
+                    <div className="node-sub" style={{ color: accentColor }}>{node.sub}</div>
+                    <div className="node-details" style={{ color: textColor }}>{node.details}</div>
+                  </div>
+                )}
+                <div
+                  className="port port-output"
+                  data-node-id={node.id}
+                  onMouseDown={(event) => handlePortMouseDown(event, node.id)}
+                />
+                <span
+                  className="resize-handle"
+                  title="Resize node"
+                  onMouseDown={(event) => handleNodeResizeStart(event, node.id)}
+                />
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>

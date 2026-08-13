@@ -8,18 +8,26 @@ const defaultEditorState = {
   node: {
     title: '',
     sub: '',
-    icon: '📦',
+    icon: 'box',
     details: '',
+    accentColor: '#00e5ff',
+    textColor: '#e2e8f0',
+  },
+  image: {
+    imageData: '',
   },
   group: {
     title: 'New Phase Group',
     w: 320,
     h: 220,
-    color: '#00e5ff',
+    accentColor: '#00e5ff',
+    textColor: '#ffffff',
   },
   note: {
     title: 'Pipeline Rule',
     text: 'Details and notes go here...',
+    accentColor: '#ef4444',
+    textColor: '#fecdd3',
   },
 };
 
@@ -82,11 +90,12 @@ export default function App() {
   const handleSubmitEditor = (values) => {
     if (!editor) return;
 
-    if (editor.kind === 'node') {
+    if (editor.kind === 'node' || editor.kind === 'image') {
+      const nodeValues = { ...values, kind: editor.kind === 'image' ? 'image' : 'node' };
       if (editor.mode === 'create') {
-        addNode(values);
+        addNode(nodeValues);
       } else {
-        updateNode(editor.id, values);
+        updateNode(editor.id, nodeValues);
       }
     }
 
@@ -141,6 +150,7 @@ export default function App() {
 
       <Navbar
         onAddNode={() => openCreateEditor('node')}
+        onAddImage={() => openCreateEditor('image')}
         onAddGroup={() => openCreateEditor('group')}
         onAddNote={() => openCreateEditor('note')}
         onLoadLayout={handleLoadLayoutClick}
