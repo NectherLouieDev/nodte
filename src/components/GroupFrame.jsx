@@ -1,6 +1,6 @@
 import { FlatIcon } from '../icons';
 
-export default function GroupFrame({ group, onMouseDown, onDoubleClick, onDelete, onResizeMouseDown }) {
+export default function GroupFrame({ group, onMouseDown, onDoubleClick, onDelete, onResizeMouseDown, onLock }) {
   const accentColor = group.accentColor || group.color || '#00e5ff';
   const textColor = group.textColor || '#ffffff';
 
@@ -21,6 +21,22 @@ export default function GroupFrame({ group, onMouseDown, onDoubleClick, onDelete
     >
       <div className="group-header" style={{ color: textColor }}>
         <FlatIcon name="folder" size={16} /> {group.title}
+        {onLock && (
+          <button
+            type="button"
+            className="group-lock"
+            title={group.locked ? 'Unlock group' : 'Lock group'}
+            onMouseDown={(event) => {
+              event.stopPropagation();
+            }}
+            onClick={(event) => {
+              event.stopPropagation();
+              onLock();
+            }}
+          >
+            <FlatIcon name={group.locked ? 'unlock' : 'lock'} size={12} />
+          </button>
+        )}
         {onDelete && (
           <button
             type="button"

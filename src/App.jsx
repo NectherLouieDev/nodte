@@ -177,12 +177,15 @@ export default function App() {
         handleNoteResizeStart={handleNoteResizeStart}
         handlePortMouseDown={handlePortMouseDown}
         handleWheel={handleWheel}
-        onNodeDoubleClick={(node) => openEditEditor('node', node)}
+        onNodeDoubleClick={(node) => openEditEditor(node.kind === 'image' ? 'image' : 'node', node)}
         onGroupDoubleClick={(group) => openEditEditor('group', group)}
         onNoteDoubleClick={(note) => openEditEditor('note', note)}
         onDeleteNode={deleteNode}
         onDeleteGroup={deleteGroup}
         onDeleteNote={deleteNote}
+        updateNode={updateNode}
+        updateGroup={updateGroup}
+        updateNote={updateNote}
       />
 
       <ElementEditorModal

@@ -1,6 +1,6 @@
 import { FlatIcon } from '../icons';
 
-export default function NoteCard({ note, onMouseDown, onDoubleClick, onDelete, onResizeMouseDown }) {
+export default function NoteCard({ note, onMouseDown, onDoubleClick, onDelete, onResizeMouseDown, onLock }) {
   const accentColor = note.accentColor || note.color || '#ef4444';
   const textColor = note.textColor || '#fecdd3';
 
@@ -21,6 +21,22 @@ export default function NoteCard({ note, onMouseDown, onDoubleClick, onDelete, o
     >
       <div className="note-card-header">
         <h3 style={{ color: textColor }}>{note.title}</h3>
+        {onLock && (
+          <button
+            type="button"
+            className="note-lock"
+            title={note.locked ? 'Unlock note' : 'Lock note'}
+            onMouseDown={(event) => {
+              event.stopPropagation();
+            }}
+            onClick={(event) => {
+              event.stopPropagation();
+              onLock();
+            }}
+          >
+            <FlatIcon name={note.locked ? 'unlock' : 'lock'} size={12} />
+          </button>
+        )}
         {onDelete && (
           <button
             type="button"

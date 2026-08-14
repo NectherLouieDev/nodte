@@ -21,6 +21,8 @@ const normalizeWorkflowState = (source) => {
         y: Number(node.y) || 0,
         w: Number(node.w) || (node.kind === 'image' ? 260 : 240),
         h: Number(node.h) || (node.kind === 'image' ? 220 : 180),
+        // lock prevents moving/resizing when true
+        locked: node.locked === true,
       }))
     : initialWorkflowState.nodes;
 
@@ -34,6 +36,8 @@ const normalizeWorkflowState = (source) => {
         y: Number(group.y) || 0,
         w: Number(group.w) || 320,
         h: Number(group.h) || 220,
+        // lock prevents moving/resizing when true
+        locked: group.locked === true,
       }))
     : initialWorkflowState.groups;
 
@@ -41,12 +45,14 @@ const normalizeWorkflowState = (source) => {
     ? safeSource.notes.map((note) => ({
         ...note,
         accentColor: note.accentColor || note.color || '#ef4444',
-        textColor: note.textColor || '#fecdd3',
+        textColor: note.textColor || note.textColor || '#fecdd3',
         color: note.accentColor || note.color || '#ef4444',
         x: Number(note.x) || 0,
         y: Number(note.y) || 0,
         w: Number(note.w) || 420,
         h: Number(note.h) || 180,
+        // lock prevents moving/resizing when true
+        locked: note.locked === true,
       }))
     : initialWorkflowState.notes;
 
@@ -61,6 +67,9 @@ const normalizeWorkflowState = (source) => {
     panX: Number.isFinite(Number(safeSource.panX)) ? Number(safeSource.panX) : initialWorkflowState.panX,
     panY: Number.isFinite(Number(safeSource.panY)) ? Number(safeSource.panY) : initialWorkflowState.panY,
     scale: Number.isFinite(Number(safeSource.scale)) ? Number(safeSource.scale) : initialWorkflowState.scale,
+    // canvas limit size (for drawing dashed border and for export)
+    canvasW: Number.isFinite(Number(safeSource.canvasW)) ? Number(safeSource.canvasW) : (initialWorkflowState.canvasW || 3000),
+    canvasH: Number.isFinite(Number(safeSource.canvasH)) ? Number(safeSource.canvasH) : (initialWorkflowState.canvasH || 1600),
     nodes: safeNodes,
     groups: safeGroups,
     notes: safeNotes,
@@ -396,129 +405,141 @@ export function useWorkflowCanvas() {
       event.stopPropagation();
       const node = state.nodes.find((item) => item.id === nodeId);
       if (!node) return;
+        // respect lock
+        if (node.locked) return;
 
-      const mouseWorld = screenToWorld(event.clientX, event.clientY);
-      dragRef.current = {
-        kind: 'node',
-        id: nodeId,
-        offsetX: mouseWorld.x - node.x,
-        offsetY: mouseWorld.y - node.y,
-        startX: node.x,
-        startY: node.y,
-        startW: node.w ?? NODE_WIDTH,
-        startH: node.h ?? 180,
-        memberNodes: [],
-      };
-    },
-    [screenToWorld, state.nodes],
-  );
+        const mouseWorld = screenToWorld(event.clientX, event.clientY);
+        dragRef.current = {
+          kind: 'node',
+          id: nodeId,
+          offsetX: mouseWorld.x - node.x,
+          offsetY: mouseWorld.y - node.y,
+          startX: node.x,
+          startY: node.y,
+          startW: node.w ?? NODE_WIDTH,
+          startH: node.h ?? 180,
+          memberNodes: [],
+        };
+      },
+      [screenToWorld, state.nodes],
+    );
 
   const handleGroupDragStart = useCallback(
     (event, groupId) => {
       event.stopPropagation();
       const group = state.groups.find((item) => item.id === groupId);
       if (!group) return;
+        // respect lock
+        if (group.locked) return;
 
-      const mouseWorld = screenToWorld(event.clientX, event.clientY);
-      const memberNodes = state.nodes.filter((node) => isNodeInsideGroup(node, group));
-      dragRef.current = {
-        kind: 'group',
-        id: groupId,
-        offsetX: mouseWorld.x - group.x,
-        offsetY: mouseWorld.y - group.y,
-        startX: group.x,
-        startY: group.y,
-        startW: group.w,
-        startH: group.h,
-        memberNodes: memberNodes.map((node) => ({ id: node.id, x: node.x, y: node.y })),
-      };
-    },
-    [screenToWorld, state.groups, state.nodes],
-  );
+        const mouseWorld = screenToWorld(event.clientX, event.clientY);
+        const memberNodes = state.nodes.filter((node) => isNodeInsideGroup(node, group));
+        dragRef.current = {
+          kind: 'group',
+          id: groupId,
+          offsetX: mouseWorld.x - group.x,
+          offsetY: mouseWorld.y - group.y,
+          startX: group.x,
+          startY: group.y,
+          startW: group.w,
+          startH: group.h,
+          memberNodes: memberNodes.map((node) => ({ id: node.id, x: node.x, y: node.y })),
+        };
+      },
+      [screenToWorld, state.groups, state.nodes],
+    );
 
   const handleNoteDragStart = useCallback(
     (event, noteId) => {
       event.stopPropagation();
       const note = state.notes.find((item) => item.id === noteId);
       if (!note) return;
+        // respect lock
+        if (note.locked) return;
 
-      const mouseWorld = screenToWorld(event.clientX, event.clientY);
-      dragRef.current = {
-        kind: 'note',
-        id: noteId,
-        offsetX: mouseWorld.x - note.x,
-        offsetY: mouseWorld.y - note.y,
-        startX: note.x,
-        startY: note.y,
-        startW: note.w ?? 420,
-        startH: note.h ?? 180,
-        memberNodes: [],
-      };
-    },
-    [screenToWorld, state.notes],
-  );
+        const mouseWorld = screenToWorld(event.clientX, event.clientY);
+        dragRef.current = {
+          kind: 'note',
+          id: noteId,
+          offsetX: mouseWorld.x - note.x,
+          offsetY: mouseWorld.y - note.y,
+          startX: note.x,
+          startY: note.y,
+          startW: note.w ?? 420,
+          startH: note.h ?? 180,
+          memberNodes: [],
+        };
+      },
+      [screenToWorld, state.notes],
+    );
 
   const handleNodeResizeStart = useCallback(
     (event, nodeId) => {
       event.stopPropagation();
       const node = state.nodes.find((item) => item.id === nodeId);
       if (!node) return;
-      const nodeEl = document.getElementById(nodeId);
-      const rect = nodeEl?.getBoundingClientRect();
-      dragRef.current = {
-        kind: 'node-resize',
-        id: nodeId,
-        offsetX: 0,
-        offsetY: 0,
-        startX: event.clientX,
-        startY: event.clientY,
-        startW: rect?.width ?? (node.w ?? NODE_WIDTH),
-        startH: rect?.height ?? (node.h ?? 180),
-        memberNodes: [],
-      };
-    },
-    [state.nodes],
-  );
+        // respect lock
+        if (node.locked) return;
+        const nodeEl = document.getElementById(nodeId);
+        const rect = nodeEl?.getBoundingClientRect();
+        dragRef.current = {
+          kind: 'node-resize',
+          id: nodeId,
+          offsetX: 0,
+          offsetY: 0,
+          startX: event.clientX,
+          startY: event.clientY,
+          startW: rect?.width ?? (node.w ?? NODE_WIDTH),
+          startH: rect?.height ?? (node.h ?? 180),
+          memberNodes: [],
+        };
+      },
+      [state.nodes],
+    );
 
   const handleGroupResizeStart = useCallback(
     (event, groupId) => {
       event.stopPropagation();
       const group = state.groups.find((item) => item.id === groupId);
       if (!group) return;
-      dragRef.current = {
-        kind: 'group-resize',
-        id: groupId,
-        offsetX: 0,
-        offsetY: 0,
-        startX: event.clientX,
-        startY: event.clientY,
-        startW: group.w,
-        startH: group.h,
-        memberNodes: [],
-      };
-    },
-    [state.groups],
-  );
+        // respect lock
+        if (group.locked) return;
+        dragRef.current = {
+          kind: 'group-resize',
+          id: groupId,
+          offsetX: 0,
+          offsetY: 0,
+          startX: event.clientX,
+          startY: event.clientY,
+          startW: group.w,
+          startH: group.h,
+          memberNodes: [],
+        };
+      },
+      [state.groups],
+    );
 
   const handleNoteResizeStart = useCallback(
     (event, noteId) => {
       event.stopPropagation();
       const note = state.notes.find((item) => item.id === noteId);
       if (!note) return;
-      dragRef.current = {
-        kind: 'note-resize',
-        id: noteId,
-        offsetX: 0,
-        offsetY: 0,
-        startX: event.clientX,
-        startY: event.clientY,
-        startW: note.w ?? 420,
-        startH: note.h ?? 180,
-        memberNodes: [],
-      };
-    },
-    [state.notes],
-  );
+        // respect lock
+        if (note.locked) return;
+        dragRef.current = {
+          kind: 'note-resize',
+          id: noteId,
+          offsetX: 0,
+          offsetY: 0,
+          startX: event.clientX,
+          startY: event.clientY,
+          startW: note.w ?? 420,
+          startH: note.h ?? 180,
+          memberNodes: [],
+        };
+      },
+      [state.notes],
+    );
 
   const handlePortMouseDown = useCallback(
     (event, nodeId) => {

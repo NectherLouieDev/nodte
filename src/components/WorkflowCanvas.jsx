@@ -26,6 +26,10 @@ export default function WorkflowCanvas({
   onDeleteNode,
   onDeleteGroup,
   onDeleteNote,
+  // update callbacks (for toggling locks)
+  updateNode,
+  updateGroup,
+  updateNote,
 }) {
   return (
     <div
@@ -37,6 +41,9 @@ export default function WorkflowCanvas({
     >
       <div id="canvas" ref={canvasRef}>
         <svg id="svg-layer">
+          {/* canvas limit border */}
+          <rect x={0} y={0} width={state.canvasW} height={state.canvasH} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth={2} strokeDasharray="6" />
+
           {connectionPaths.map((conn) => (
             <path
               key={conn.id}
@@ -71,6 +78,7 @@ export default function WorkflowCanvas({
               onDoubleClick={() => onGroupDoubleClick(group)}
               onDelete={() => onDeleteGroup(group.id)}
               onResizeMouseDown={(event) => handleGroupResizeStart(event, group.id)}
+              onLock={() => updateGroup?.(group.id, { locked: !group.locked })}
             />
           ))}
         </div>
@@ -84,6 +92,7 @@ export default function WorkflowCanvas({
               onDoubleClick={() => onNoteDoubleClick(note)}
               onDelete={() => onDeleteNote(note.id)}
               onResizeMouseDown={(event) => handleNoteResizeStart(event, note.id)}
+              onLock={() => updateNote?.(note.id, { locked: !note.locked })}
             />
           ))}
         </div>
@@ -109,7 +118,7 @@ export default function WorkflowCanvas({
                 }}
                 onDoubleClick={() => onNodeDoubleClick(node)}
                 onMouseDown={(event) => {
-                  if (event.target.closest('.node-delete')) return;
+                  if (event.target.closest('.node-delete') || event.target.closest('.node-lock')) return;
                   handleNodeDragStart(event, node.id);
                 }}
               >
@@ -120,11 +129,31 @@ export default function WorkflowCanvas({
                       <span className="node-icon" style={{ color: accentColor }}><FlatIcon name={node.icon || 'box'} size={16} /></span>
                       <span className="node-title" style={{ color: textColor }}>{node.title}</span>
                     </div>
-                    <span className="node-delete" onClick={() => onDeleteNode(node.id)}><FlatIcon name="close" size={12} /></span>
+                    <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                      <button
+                        type="button"
+                        className="node-lock"
+                        title={node.locked ? 'Unlock node' : 'Lock node'}
+                        onMouseDown={(event) => event.stopPropagation()}
+                        onClick={(e) => { e.stopPropagation(); updateNode?.(node.id, { locked: !node.locked }); }}
+                      >
+                        <FlatIcon name={node.locked ? 'unlock' : 'lock'} size={14} />
+                      </button>
+                      <span className="node-delete" onClick={() => onDeleteNode(node.id)}><FlatIcon name="close" size={12} /></span>
+                    </div>
                   </div>
                 )}
                 {isImageNode ? (
                   <div className="node-body image-node-body">
+                    <button
+                      type="button"
+                      className="node-lock image-lock"
+                      title={node.locked ? 'Unlock node' : 'Lock node'}
+                      onMouseDown={(event) => event.stopPropagation()}
+                      onClick={(e) => { e.stopPropagation(); updateNode?.(node.id, { locked: !node.locked }); }}
+                    >
+                      <FlatIcon name={node.locked ? 'unlock' : 'lock'} size={14} />
+                    </button>
                     <span className="node-delete image-delete" onClick={() => onDeleteNode(node.id)}><FlatIcon name="close" size={12} /></span>
                     {node.imageData ? (
                       <img

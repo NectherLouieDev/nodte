@@ -18,6 +18,8 @@ import {
   FiTarget,
   FiUpload,
   FiX,
+  FiLock,
+  FiUnlock,
 } from 'react-icons/fi';
 
 export const FLAT_ICON_OPTIONS = [
@@ -55,6 +57,8 @@ const iconMap = {
   'save': FiSave,
   'refresh': FiRefreshCw,
   'close': FiX,
+  'lock': FiLock,
+  'unlock': FiUnlock,
 };
 
 export function getFlatIcon(iconName) {

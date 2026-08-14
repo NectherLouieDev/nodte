@@ -2,6 +2,9 @@ export const initialWorkflowState = {
   panX: 80,
   panY: 80,
   scale: 0.9,
+  // canvas size (px) visible limit border
+  canvasW: 3000,
+  canvasH: 1600,
   nodes: [
     { id: 'node-1', title: 'Raw GDD Notes', sub: 'Unstructured Ideas', icon: 'file-text', details: '• Region 12 setting\n• Low-poly style\n• Exploration & puzzles\n• Baybayin & cultural items', accentColor: '#00e5ff', textColor: '#e2e8f0', x: 100, y: 280 },
     { id: 'node-2', title: 'Meta-Refinement', sub: 'DeepSeek AI', icon: 'cpu', details: 'Transform rough notes into structured GDD specs with authentic Region 12 culture.', accentColor: '#00e5ff', textColor: '#e2e8f0', x: 400, y: 280 },
