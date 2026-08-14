@@ -41,6 +41,47 @@ textarea {
   font: inherit;
 }
 
+.layout-loading-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 12, 18, 0.78);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+}
+
+.layout-loading-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 28px;
+  border-radius: 16px;
+  background: rgba(20, 29, 40, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.35);
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.layout-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid rgba(148, 163, 184, 0.25);
+  border-top-color: var(--accent-cyan);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .navbar {
   position: absolute;
   top: 16px;

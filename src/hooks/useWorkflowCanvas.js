@@ -89,11 +89,13 @@ export function useWorkflowCanvas() {
   const [state, setState] = useState(getFallbackState);
   const [selectedConnectionId, setSelectedConnectionId] = useState(null);
   const [activeConnection, setActiveConnection] = useState(null);
+  const [isLoadingLayout, setIsLoadingLayout] = useState(true);
 
   useEffect(() => {
     let active = true;
 
     const loadPublicLayout = async () => {
+      setIsLoadingLayout(true);
       try {
         const response = await fetch('/workflow-layout.json', { cache: 'no-store' });
         if (!response.ok) {
@@ -107,6 +109,10 @@ export function useWorkflowCanvas() {
       } catch (error) {
         if (active) {
           setState(getFallbackState());
+        }
+      } finally {
+        if (active) {
+          setIsLoadingLayout(false);
         }
       }
     };
@@ -351,8 +357,17 @@ export function useWorkflowCanvas() {
 
   const loadLayout = useCallback((text) => {
     if (!text || typeof text !== 'string') return;
-    const parsed = JSON.parse(text);
-    setState(normalizeWorkflowState(parsed));
+
+    setIsLoadingLayout(true);
+    try {
+      const parsed = JSON.parse(text);
+      setState(normalizeWorkflowState(parsed));
+    } catch (error) {
+      setState(getFallbackState());
+      throw error;
+    } finally {
+      setIsLoadingLayout(false);
+    }
   }, []);
 
   const renderConnectionPath = useCallback(
@@ -775,6 +790,7 @@ export function useWorkflowCanvas() {
 
   return {
     state,
+    isLoadingLayout,
     selectedConnectionId,
     setSelectedConnectionId,
     activeConnection,

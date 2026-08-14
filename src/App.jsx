@@ -35,6 +35,7 @@ export default function App() {
   const fileInputRef = useRef(null);
   const {
     state,
+    isLoadingLayout,
     selectedConnectionId,
     setSelectedConnectionId,
     activeConnection,
@@ -140,6 +141,15 @@ export default function App() {
 
   return (
     <>
+      {isLoadingLayout && (
+        <div className="layout-loading-screen" aria-live="polite" aria-busy="true">
+          <div className="layout-loading-card">
+            <div className="layout-spinner" />
+            <span>Loading workflow…</span>
+          </div>
+        </div>
+      )}
+
       <input
         ref={fileInputRef}
         type="file"
