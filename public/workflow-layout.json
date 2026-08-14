@@ -1,7 +1,7 @@
 ﻿{
-  "panX": 105.14940336909063,
-  "panY": 211.07844967191963,
-  "scale": 0.6863742859888834,
+  "panX": -77.65805975001297,
+  "panY": 228.51488716035922,
+  "scale": 0.6462077653178193,
   "canvasW": 3000,
   "canvasH": 1600,
   "nodes": [
@@ -431,7 +431,7 @@
     {
       "id": "n_1786636030566_000761",
       "title": "Models Used",
-      "text": "These are the models I used.\n\nhttps://chat.deepseek.com - Free\nhttps://gemini.google.com/app - /create_image action\nhttps://chatgpt.com - /create_image action\nhttps://www.meshy.ai/workspace",
+      "text": "These are the models I used.\n\nhttps://chat.deepseek.com - Free\nhttps://gemini.google.com/app - /create_image action - daily limits (10-100)\nhttps://chatgpt.com - /create_image action - daily limits (2 - 5 images)\nhttps://www.meshy.ai/workspace - credits limit",
       "accentColor": "#ef4444",
       "textColor": "#fecdd3",
       "color": "#ef4444",
@@ -439,7 +439,7 @@
       "y": -101.81439944458909,
       "w": 420,
       "h": 160,
-      "locked": true
+      "locked": false
     },
     {
       "id": "n_1786636111256_5e5da1",
